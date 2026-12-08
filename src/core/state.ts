@@ -3,6 +3,7 @@ import { controls } from '../domain/controls'
 import { readState, writeState } from './storage'
 import { evaluate } from '../domain/analysis'
 import { validateFields } from './validation'
+import { fingerprintItems } from './handoff'
 import type { Item, Parameters, Role, Snapshot, State } from './types'
 
 export function createWorkspace() {
@@ -51,6 +52,8 @@ export function createWorkspace() {
           scenario,
           parameters: { ...parameters },
           inputs: items.map(item => item.name + ' · ' + item.id),
+          inputIds: items.map(item => item.id),
+          itemsFingerprint: fingerprintItems(current.items),
           result: evaluate(items, parameters),
         }
         return commit({ ...current, runs: [run, ...current.runs] })
